@@ -26,14 +26,6 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
     <div class="auth-logo">NACH<span> CONTROL</span></div>
     <div class="auth-sub">PRIVATE ADMINISTRATION · SECURE ACCESS</div>
     <div id="authMessage" class="auth-message">جارٍ الاتصال بخادم NACH CONTROL…</div>
-    <form id="bootstrapForm" hidden>
-      <h1>إنشاء حساب المدير الأول</h1>
-      <p>يمكن إنشاء حساب المدير مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم وكلمة المرور.</p>
-      <label>اسم المستخدم</label><input value="NACH_ADMIN" readonly>
-      <label for="bootstrapPassword">كلمة مرور المدير</label><input id="bootstrapPassword" type="password" minlength="14" autocomplete="new-password" required>
-      <label for="bootstrapConfirm">تأكيد كلمة المرور</label><input id="bootstrapConfirm" type="password" minlength="14" autocomplete="new-password" required>
-      <button type="submit">إنشاء حساب المدير</button>
-    </form>
     <form id="loginForm" hidden>
       <h1>تسجيل دخول المدير</h1>
       <p>الدخول متاح لحساب المدير الرئيسي فقط.</p>
@@ -94,7 +86,7 @@ async function api(path, options={}) {
   const headers = new Headers(options.headers || {});
   headers.set("apikey", SUPABASE_PUBLISHABLE_KEY);
   if (options.body && !headers.has("Content-Type")) headers.set("Content-Type","application/json");
-  if (adminToken) headers.set("Authorization","Bearer "+adminToken);
+  if (adminToken && path !== "/health" && path !== "/api/admin/login") headers.set("Authorization","Bearer "+adminToken);
   const response = await fetch(API_BASE+path,{...options,headers,credentials:"omit",cache:"no-store"});
   const data = await response.json().catch(()=>({error:"invalid_response"}));
   if (!response.ok) throw new Error(data.error || "request_failed");
@@ -134,35 +126,12 @@ async function initialize() {
         if(me.ok){await showDashboard();return;}
       } catch(e) { clearSession(); }
     }
-    if(!health.bootstrapCompleted) {
-      byId("bootstrapForm").hidden=false;
-      byId("loginForm").hidden=true;
-      showMessage("أنشئ حساب المدير الأول. هذه العملية متاحة مرة واحدة فقط.");
-    } else {
-      byId("bootstrapForm").hidden=true;
-      byId("loginForm").hidden=false;
-      showMessage("أدخل بيانات المدير الرئيسي للمتابعة.");
-    }
+    byId("loginForm").hidden=false;
+    showMessage(health.bootstrapCompleted ? "أدخل بيانات المدير الرئيسي للمتابعة." : "لم يُهيّأ حساب المدير بعد. يلزم إعداد الحساب من قاعدة البيانات قبل تسجيل الدخول.", health.bootstrapCompleted ? "" : "error");
   } catch(e) {
     showMessage("تعذّر الاتصال بقاعدة NACH CONTROL. تحقق من الإنترنت ثم أعد المحاولة.","error");
   }
 }
-byId("bootstrapForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const password=byId("bootstrapPassword").value;
-  if(password!==byId("bootstrapConfirm").value){showMessage("كلمتا المرور غير متطابقتين.","error");return;}
-  if(password.length<14){showMessage("استخدم كلمة مرور لا تقل عن 14 حرفاً.","error");return;}
-  try {
-    showMessage("جارٍ إنشاء حساب المدير الآمن…");
-    const d=await api("/api/admin/bootstrap",{method:"POST",body:JSON.stringify({username:"NACH_ADMIN",password})});
-    saveSession(d.token);
-    byId("bootstrapPassword").value="";
-    byId("bootstrapConfirm").value="";
-    await showDashboard();
-  } catch(err) {
-    const messages={bootstrap_already_completed:"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.",database_access_denied:"الخادم لا يملك صلاحية الكتابة في قاعدة البيانات (database_access_denied).",database_write_failed:"فشل حفظ حساب المدير في قاعدة البيانات (database_write_failed).",server_error:"حدث خطأ داخلي في الخادم (server_error).",origin_not_allowed:"مصدر الصفحة غير مسموح (origin_not_allowed).",invalid_input:"بيانات التهيئة غير صالحة (invalid_input)."}; showMessage(messages[err.message]||("تعذّر إنشاء الحساب: "+String(err.message||"unknown_error")),"error");
-  }
-});
 byId("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   try {
@@ -180,7 +149,6 @@ byId("logoutBtn").addEventListener("click",async()=>{
   clearSession();
   document.body.classList.remove("authed");
   byId("loginForm").hidden=false;
-  byId("bootstrapForm").hidden=true;
   showMessage("تم إنهاء الجلسة. سجّل الدخول للمتابعة.");
 });
 initialize();
