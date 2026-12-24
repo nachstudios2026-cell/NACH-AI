@@ -160,7 +160,7 @@ byId("bootstrapForm").addEventListener("submit",async e=>{
     byId("bootstrapConfirm").value="";
     await showDashboard();
   } catch(err) {
-    showMessage(err.message==="bootstrap_already_completed"?"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.":"تعذّر إنشاء الحساب. تحقق من البيانات وحاول مجدداً.","error");
+    const messages={bootstrap_already_completed:"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.",database_access_denied:"الخادم لا يملك صلاحية الكتابة في قاعدة البيانات (database_access_denied).",database_write_failed:"فشل حفظ حساب المدير في قاعدة البيانات (database_write_failed).",server_error:"حدث خطأ داخلي في الخادم (server_error).",origin_not_allowed:"مصدر الصفحة غير مسموح (origin_not_allowed).",invalid_input:"بيانات التهيئة غير صالحة (invalid_input)."}; showMessage(messages[err.message]||("تعذّر إنشاء الحساب: "+String(err.message||"unknown_error")),"error");
   }
 });
 byId("loginForm").addEventListener("submit",async e=>{
