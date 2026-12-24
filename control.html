@@ -27,13 +27,12 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
     <div class="auth-sub">PRIVATE ADMINISTRATION · SECURE ACCESS</div>
     <div id="authMessage" class="auth-message">جارٍ الاتصال بخادم NACH CONTROL…</div>
     <form id="bootstrapForm" hidden>
-      <h1>تهيئة المدير الرئيسي</h1>
-      <p>هذه خطوة أولى لمرة واحدة فقط. أدخل سرّ التهيئة الذي أضفته في Cloudflare، ثم اختر كلمة مرور قوية لا تقل عن 14 حرفاً.</p>
-      <label>اسم المدير الرئيسي</label><input value="NACH_ADMIN" readonly>
-      <label for="bootstrapToken">سرّ التهيئة</label><input id="bootstrapToken" type="password" autocomplete="off" required>
+      <h1>إنشاء حساب المدير الأول</h1>
+      <p>يمكن إنشاء حساب المدير مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم وكلمة المرور.</p>
+      <label>اسم المستخدم</label><input value="NACH_ADMIN" readonly>
       <label for="bootstrapPassword">كلمة مرور المدير</label><input id="bootstrapPassword" type="password" minlength="14" autocomplete="new-password" required>
       <label for="bootstrapConfirm">تأكيد كلمة المرور</label><input id="bootstrapConfirm" type="password" minlength="14" autocomplete="new-password" required>
-      <button type="submit">إنشاء حساب المدير الآمن</button>
+      <button type="submit">إنشاء حساب المدير</button>
     </form>
     <form id="loginForm" hidden>
       <h1>تسجيل دخول المدير</h1>
@@ -42,7 +41,7 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
       <label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" required>
       <button type="submit">دخول آمن</button>
     </form>
-    <div class="tiny">لا تشارك كلمة المرور أو سرّ التهيئة مع أي شخص.</div>
+    <div class="tiny">لا تشارك كلمة المرور مع أي شخص.</div>
   </div>
 </div>
 <div class="layout">
@@ -62,16 +61,16 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
 <header class="topbar"><div class="crumb"><span class="mobile-brand">NACH<span> CONTROL</span>　/　</span><b>نظرة عامة</b></div><div class="top-actions"><span class="status" id="connectionStatus"><i></i>مدير موثّق</span><button class="iconbtn" id="logoutBtn" type="button">تسجيل الخروج</button></div></header>
 <div class="content">
   <div class="heading"><div><div class="eyebrow">NACH CONTROL CENTER</div><h1>مركز التحكم</h1><p>إدارة منصة NACH AI من مكان واحد.</p></div><div class="date">الإصدار الأول · واجهة تأسيسية</div></div>
-  <div class="notice"><div class="mark">⚠</div><div><strong>مرحلة التهيئة — الخادم منشور، ولم يتم إنشاء حساب المدير بعد</strong><p>تم نشر Cloudflare Worker وربطه بقاعدة بيانات NACH CONTROL مستقلة. ما زالت المصادقة تنتظر إضافة سرّ التهيئة من لوحة Cloudflare؛ لذلك تبقى جميع وظائف الإدارة غير مفعّلة حتى إنشاء المدير الأول.</p></div></div>
+  <div class="notice"><div class="mark">⚠</div><div><strong>مرحلة التهيئة — إنشاء حساب المدير الأول</strong><p>إنشاء حساب المدير متاح مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم NACH_ADMIN وكلمة المرور فقط.</p></div></div>
   <div class="grid">
     <article class="card"><div class="card-head"><span>إجمالي المستخدمين</span><span class="card-icon">♙</span></div><div class="metric">—</div><div class="sub">بانتظار ربط قاعدة البيانات</div></article>
     <article class="card"><div class="card-head"><span>طلبات الذكاء الاصطناعي</span><span class="card-icon">✧</span></div><div class="metric" id="usersMetric">—</div><div class="sub">إجمالي الحسابات المسجلة</div></article>
     <article class="card"><div class="card-head"><span>مزوّدو API</span><span class="card-icon">⌘</span></div><div class="metric" id="providersMetric">0</div><div class="sub">مزوّدون مفعّلون</div></article>
-    <article class="card"><div class="card-head"><span>حالة المنصة</span><span class="card-icon">◉</span></div><div class="metric" id="systemMetric" style="font-size:19px;color:#f0c77f">جاهز</div><div class="sub">بانتظار تهيئة الخادم</div></article>
+    <article class="card"><div class="card-head"><span>حالة المنصة</span><span class="card-icon">◉</span></div><div class="metric" id="systemMetric" style="font-size:19px;color:#f0c77f">جاهز</div><div class="sub">بانتظار إنشاء المدير</div></article>
   </div>
   <section class="section"><div class="section-head"><h2>وحدات التحكم</h2><span>مخطط الوحدات الأساسية</span></div><div class="section-body"><div class="tiles">
-    <div class="tile"><b>إدارة المستخدمين</b><p>عرض الحسابات، الحظر، إنهاء الجلسات، ومراجعة حالة كل حساب.</p><span class="pill">بانتظار المصادقة</span></div>
-    <div class="tile"><b>إدارة مفاتيح API</b><p>تغيير مزوّد الخدمة ومفتاحه من الخادم دون إظهاره في المتصفح.</p><span class="pill">بانتظار الأسرار</span></div>
+    <div class="tile"><b>إدارة المستخدمين</b><p>عرض الحسابات، الحظر، إنهاء الجلسات، ومراجعة حالة كل حساب.</p><span class="pill">بانتظار إنشاء المدير</span></div>
+    <div class="tile"><b>إدارة مفاتيح API</b><p>تغيير مزوّد الخدمة ومفتاحه من الخادم دون إظهاره في المتصفح.</p><span class="pill">بانتظار الإعداد</span></div>
     <div class="tile"><b>إدارة النماذج</b><p>تحديد النماذج المتاحة والتحكم في التوجيه والحدود.</p><span class="pill">غير مفعّل</span></div>
     <div class="tile"><b>الإحصائيات والتكاليف</b><p>متابعة الطلبات والاستهلاك والأخطاء والتكاليف من بيانات فعلية.</p><span class="pill">بانتظار البيانات</span></div>
     <div class="tile"><b>سجل الأمان</b><p>تسجيل عمليات المدير الحساسة مع الوقت والنتيجة وهوية المنفّذ.</p><span class="pill">بانتظار قاعدة البيانات</span></div>
@@ -120,8 +119,7 @@ async function initialize() {
     if(!health.bootstrapCompleted){
       byId("bootstrapForm").hidden=false;
       byId("loginForm").hidden=true;
-      if(health.bootstrapConfigured) showMessage("الخادم جاهز. أنشئ كلمة مرور المدير لإكمال التهيئة لمرة واحدة.");
-      else showMessage("الخادم منشور، لكن سرّ ADMIN_BOOTSTRAP_TOKEN لم يُضف بعد إلى Cloudflare. أضفه في إعدادات Worker ثم أعد تحميل الصفحة.");
+      showMessage("أنشئ حساب المدير الأول الآن. التسجيل يُغلق تلقائياً بعد نجاح الإنشاء.");
     } else {
       byId("bootstrapForm").hidden=true;
       byId("loginForm").hidden=false;
@@ -138,10 +136,10 @@ byId("bootstrapForm").addEventListener("submit",async e=>{
   if(password.length<14){showMessage("استخدم كلمة مرور لا تقل عن 14 حرفاً.","error");return;}
   try{
     showMessage("جارٍ إنشاء حساب المدير…");
-    const d=await api("/api/admin/bootstrap",{method:"POST",headers:{"X-Bootstrap-Token":byId("bootstrapToken").value},body:JSON.stringify({username:"NACH_ADMIN",password})});
-    csrfToken=d.csrfToken;byId("bootstrapPassword").value="";byId("bootstrapConfirm").value="";byId("bootstrapToken").value="";
+    const d=await api("/api/admin/bootstrap",{method:"POST",body:JSON.stringify({username:"NACH_ADMIN",password})});
+    csrfToken=d.csrfToken;byId("bootstrapPassword").value="";byId("bootstrapConfirm").value="";
     await showDashboard();
-  }catch(err){showMessage(err.message==="bootstrap_secret_not_configured"?"أضف سرّ ADMIN_BOOTSTRAP_TOKEN إلى Worker في Cloudflare أولاً.":err.message==="unauthorized"?"سرّ التهيئة غير صحيح.":err.message==="bootstrap_already_completed"?"تم إنشاء المدير سابقاً؛ استخدم تسجيل الدخول.":"تعذّر إنشاء الحساب: "+err.message,"error");}
+  }catch(err){showMessage(err.message==="bootstrap_already_completed"?"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.":"تعذّر إنشاء الحساب: "+err.message,"error");}
 });
 byId("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
