@@ -29,7 +29,7 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
     <form id="bootstrapForm" hidden>
       <h1>تهيئة المدير الرئيسي</h1>
       <p>هذه خطوة أولى لمرة واحدة فقط. أدخل سرّ التهيئة الذي أضفته في Cloudflare، ثم اختر كلمة مرور قوية لا تقل عن 14 حرفاً.</p>
-      <label>بريد المدير</label><input value="nach.studios2026@gmail.com" readonly>
+      <label>اسم المدير الرئيسي</label><input value="NACH_ADMIN" readonly>
       <label for="bootstrapToken">سرّ التهيئة</label><input id="bootstrapToken" type="password" autocomplete="off" required>
       <label for="bootstrapPassword">كلمة مرور المدير</label><input id="bootstrapPassword" type="password" minlength="14" autocomplete="new-password" required>
       <label for="bootstrapConfirm">تأكيد كلمة المرور</label><input id="bootstrapConfirm" type="password" minlength="14" autocomplete="new-password" required>
@@ -38,7 +38,7 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
     <form id="loginForm" hidden>
       <h1>تسجيل دخول المدير</h1>
       <p>الدخول متاح لحساب المدير الرئيسي فقط.</p>
-      <label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" value="nach.studios2026@gmail.com" autocomplete="username" required>
+      <label for="adminUsername">اسم المستخدم</label><input id="adminUsername" type="text" value="NACH_ADMIN" autocomplete="username" autocapitalize="characters" required>
       <label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" required>
       <button type="submit">دخول آمن</button>
     </form>
@@ -138,7 +138,7 @@ byId("bootstrapForm").addEventListener("submit",async e=>{
   if(password.length<14){showMessage("استخدم كلمة مرور لا تقل عن 14 حرفاً.","error");return;}
   try{
     showMessage("جارٍ إنشاء حساب المدير…");
-    const d=await api("/api/admin/bootstrap",{method:"POST",headers:{"X-Bootstrap-Token":byId("bootstrapToken").value},body:JSON.stringify({email:"nach.studios2026@gmail.com",password})});
+    const d=await api("/api/admin/bootstrap",{method:"POST",headers:{"X-Bootstrap-Token":byId("bootstrapToken").value},body:JSON.stringify({username:"NACH_ADMIN",password})});
     csrfToken=d.csrfToken;byId("bootstrapPassword").value="";byId("bootstrapConfirm").value="";byId("bootstrapToken").value="";
     await showDashboard();
   }catch(err){showMessage(err.message==="bootstrap_secret_not_configured"?"أضف سرّ ADMIN_BOOTSTRAP_TOKEN إلى Worker في Cloudflare أولاً.":err.message==="unauthorized"?"سرّ التهيئة غير صحيح.":err.message==="bootstrap_already_completed"?"تم إنشاء المدير سابقاً؛ استخدم تسجيل الدخول.":"تعذّر إنشاء الحساب: "+err.message,"error");}
@@ -147,7 +147,7 @@ byId("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   try{
     showMessage("جارٍ التحقق من بيانات الدخول…");
-    const d=await api("/api/admin/login",{method:"POST",body:JSON.stringify({email:byId("adminEmail").value,password:byId("adminPassword").value})});
+    const d=await api("/api/admin/login",{method:"POST",body:JSON.stringify({username:byId("adminUsername").value,password:byId("adminPassword").value})});
     csrfToken=d.csrfToken;byId("adminPassword").value="";
     await showDashboard();
   }catch(err){showMessage(err.message==="too_many_attempts"?"تم إيقاف المحاولات مؤقتاً. حاول لاحقاً.":"بيانات الدخول غير صحيحة أو تعذّر التحقق.","error");}
