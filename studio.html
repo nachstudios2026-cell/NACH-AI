@@ -197,7 +197,7 @@ $("#generateImage").addEventListener("click",createImage);
  const btn=$("#nachVoiceBtn"),status=$("#voiceStatus"),prompt=$("#prompt");
  if(!btn||!status||!prompt)return;
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- let recognition=null,active=false,finalText="",interimText="";
+ let recognition=null,active=false,finalText="",interimText="",baseText="";
  function setStatus(message){status.textContent=message;}
  function stopVisual(){active=false;btn.classList.remove("recording");btn.textContent="🎙️";btn.setAttribute("aria-label","بدء الإملاء الصوتي");btn.title="تحدث لتحويل صوتك إلى نص";}
  if(!SpeechRecognition){
@@ -226,7 +226,7 @@ $("#generateImage").addEventListener("click",createImage);
      else interimText+=transcript;
     }
     const combined=(finalText+interimText).trim();
-    if(combined){prompt.value=(prompt.value.trim()?prompt.value.trim()+" ":"")+combined;prompt.dispatchEvent(new Event("input",{bubbles:true}));}
+    if(combined){prompt.value=(baseText?baseText+" ":"")+combined;prompt.dispatchEvent(new Event("input",{bubbles:true}));}
    };
    recognition.onerror=(event)=>{
     const messages={not-allowed:"لم تسمح بالوصول إلى الميكروفون. فعّل إذن الميكروفون للمتصفح.", "service-not-allowed":"خدمة التعرف الصوتي غير متاحة.", "no-speech":"لم أسمع كلاماً. حاول مرة أخرى.",network:"تعذّر الاتصال بخدمة التعرف الصوتي."};
