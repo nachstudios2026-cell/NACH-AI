@@ -3,7 +3,7 @@ const ALLOWED_ORIGIN = "https://nachstudios2026-cell.github.io";
 const encoder = new TextEncoder();
 
 function b64(bytes) { let s = ""; for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b); return btoa(s); }
-function unb64(value) { return Uint8Array.from(atob(value), c => c.charCodeAt(0)); }
+function unb64(value) { let s = String(value).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
 async function digest(value) { return b64(await crypto.subtle.digest("SHA-256", encoder.encode(value))); }
 function randomToken(bytes = 32) { const data = crypto.getRandomValues(new Uint8Array(bytes)); return b64(data).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""); }
 function safeEqual(a, b) { const x = encoder.encode(String(a || "")); const y = encoder.encode(String(b || "")); if (x.length !== y.length) return false; let n = 0; for (let i = 0; i < x.length; i++) n |= x[i] ^ y[i]; return n === 0; }
