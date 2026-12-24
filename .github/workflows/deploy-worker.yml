@@ -20,20 +20,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Validate deployment credentials
+      - name: Validate and normalize Cloudflare API token
         shell: bash
         env:
-          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN_INPUT: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          if [ -z "$CF_API_TOKEN" ]; then
-            echo "::error::Missing GitHub Actions secret CLOUDFLARE_API_TOKEN"
+          TOKEN="$(printf '%s' "$CF_TOKEN_INPUT" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          case "$TOKEN" in
+            Bearer\ *) TOKEN="${TOKEN#Bearer }" ;;
+            bearer\ *) TOKEN="${TOKEN#bearer }" ;;
+          esac
+          if [ -z "$TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is empty."
             exit 1
           fi
-          echo "Deployment credentials are present."
+          if [[ "$TOKEN" == *" "* ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN contains unexpected spaces. Store only the raw Cloudflare API token, without 'Bearer '."
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          printf 'CF_API_TOKEN=%s\n' "$TOKEN" >> "$GITHUB_ENV"
 
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ env.CF_API_TOKEN }}
           wranglerVersion: "4"
           command: deploy
