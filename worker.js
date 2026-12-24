@@ -53,19 +53,18 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
     if (origin && origin !== ALLOWED_ORIGIN) return response({ error: "origin_not_allowed" }, 403);
-    const cors = origin === ALLOWED_ORIGIN ? { "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Credentials": "true", "Access-Control-Allow-Headers": "Content-Type, X-CSRF-Token, X-Bootstrap-Token", "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, OPTIONS", "Vary": "Origin" } : {};
+    const cors = origin === ALLOWED_ORIGIN ? { "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Credentials": "true", "Access-Control-Allow-Headers": "Content-Type, X-CSRF-Token", "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, OPTIONS", "Vary": "Origin" } : {};
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const send = (data, status = 200, headers = {}) => response(data, status, { ...cors, ...headers });
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         const boot = await env.DB.prepare("SELECT value_json FROM app_settings WHERE key='bootstrap_completed'").first();
-        return send({ service: "NACH CONTROL API", status: "online", database: !!env.DB, bootstrapConfigured: !!env.ADMIN_BOOTSTRAP_TOKEN, bootstrapCompleted: !!boot, encryptionConfigured: !!env.DATA_ENCRYPTION_KEY });
+        return send({ service: "NACH CONTROL API", status: "online", database: !!env.DB, bootstrapCompleted: !!boot, encryptionConfigured: !!env.DATA_ENCRYPTION_KEY });
       }
       if (url.pathname === "/api/admin/bootstrap" && request.method === "POST") {
-        if (!env.ADMIN_BOOTSTRAP_TOKEN) return send({ error: "bootstrap_secret_not_configured" }, 503);
-        if (!safeEqual(request.headers.get("X-Bootstrap-Token"), env.ADMIN_BOOTSTRAP_TOKEN)) return send({ error: "unauthorized" }, 401);
         const existing = await env.DB.prepare("SELECT value_json FROM app_settings WHERE key='bootstrap_completed'").first();
-        if (existing) return send({ error: "bootstrap_already_completed" }, 409);
+        const existingAdmin = await env.DB.prepare("SELECT id FROM admins LIMIT 1").first();
+        if (existing || existingAdmin) return send({ error: "bootstrap_already_completed" }, 409);
         const body = await request.json();
         const username = String(body.username || "").trim().toUpperCase();
         const password = String(body.password || "");
@@ -73,8 +72,12 @@ export default {
         const salt = randomToken(16);
         const hash = await passwordHash(password, salt);
         const adminId = crypto.randomUUID();
-        await env.DB.prepare("INSERT INTO admins (id,email,password_hash,password_salt) VALUES (?,?,?,?)").bind(adminId, OWNER_EMAIL, hash, salt).run();
-        await env.DB.prepare("INSERT INTO app_settings (key,value_json) VALUES ('bootstrap_completed','true')").run();
+        try {
+          await env.DB.prepare("INSERT INTO admins (id,email,password_hash,password_salt) VALUES (?,?,?,?)").bind(adminId, OWNER_EMAIL, hash, salt).run();
+          await env.DB.prepare("INSERT INTO app_settings (key,value_json) VALUES ('bootstrap_completed','true')").run();
+        } catch (error) {
+          return send({ error: "bootstrap_already_completed" }, 409);
+        }
         await audit(env, adminId, "admin.bootstrap", "admin", adminId, "success");
         const session = await createSession(env, adminId);
         return send({ ok: true, email: OWNER_EMAIL, csrfToken: session.csrf }, 201, { "Set-Cookie": sessionCookie(session.token) });
