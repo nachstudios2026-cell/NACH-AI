@@ -1,0 +1,8 @@
+name = "nach-control-api"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nach-control-db"
+database_id = "678c29e0-b6f8-4e88-976a-596ce4e325c1"
