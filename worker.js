@@ -57,7 +57,8 @@ export default {
     const send = (data, status = 200, headers = {}) => response(data, status, { ...cors, ...headers });
     try {
       if (url.pathname === "/health" && request.method === "GET") {
-        return send({ service: "NACH CONTROL API", status: "online", database: !!env.DB, bootstrapConfigured: !!env.ADMIN_BOOTSTRAP_TOKEN, encryptionConfigured: !!env.DATA_ENCRYPTION_KEY });
+        const boot = await env.DB.prepare("SELECT value_json FROM app_settings WHERE key='bootstrap_completed'").first();
+        return send({ service: "NACH CONTROL API", status: "online", database: !!env.DB, bootstrapConfigured: !!env.ADMIN_BOOTSTRAP_TOKEN, bootstrapCompleted: !!boot, encryptionConfigured: !!env.DATA_ENCRYPTION_KEY });
       }
       if (url.pathname === "/api/admin/bootstrap" && request.method === "POST") {
         if (!env.ADMIN_BOOTSTRAP_TOKEN) return send({ error: "bootstrap_secret_not_configured" }, 503);
@@ -99,7 +100,11 @@ export default {
         if (!admin) return send({ error: "unauthorized" }, 401);
         if (request.method !== "GET" && !(await requireCsrf(request, admin))) return send({ error: "csrf_failed" }, 403);
         await env.DB.prepare("UPDATE sessions SET last_seen_at=CURRENT_TIMESTAMP WHERE id=?").bind(admin.session_id).run();
-        if (url.pathname === "/api/admin/me" && request.method === "GET") return send({ ok: true, email: admin.email, role: "owner" });
+        if (url.pathname === "/api/admin/me" && request.method === "GET") {
+          const csrf = randomToken(24);
+          await env.DB.prepare("UPDATE sessions SET csrf_hash=? WHERE id=?").bind(await digest(csrf), admin.session_id).run();
+          return send({ ok: true, email: admin.email, role: "owner", csrfToken: csrf });
+        }
         if (url.pathname === "/api/admin/logout" && request.method === "POST") {
           await env.DB.prepare("UPDATE sessions SET revoked_at=CURRENT_TIMESTAMP WHERE id=?").bind(admin.session_id).run();
           await audit(env, admin.admin_id, "admin.logout", "admin", admin.admin_id, "success");
