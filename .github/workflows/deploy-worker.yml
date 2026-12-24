@@ -41,6 +41,21 @@ jobs:
           echo "::add-mask::$TOKEN"
           printf 'CF_API_TOKEN=%s\n' "$TOKEN" >> "$GITHUB_ENV"
 
+      - name: Verify Cloudflare API token
+        shell: bash
+        env:
+          CF_API_TOKEN: ${{ env.CF_API_TOKEN }}
+        run: |
+          HTTP_CODE="$(curl --silent --show-error --output /tmp/cf-token-check.json --write-out '%{http_code}' \
+            --header "Authorization: Bearer ${CF_API_TOKEN}" \
+            --header "Content-Type: application/json" \
+            https://api.cloudflare.com/client/v4/user/tokens/verify)"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "::error::Cloudflare rejected CLOUDFLARE_API_TOKEN (HTTP $HTTP_CODE). Replace the GitHub secret with a newly created Cloudflare API token. Do not paste it into repository files."
+            exit 1
+          fi
+          echo "Cloudflare API token verification succeeded."
+
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@v4
         with:
