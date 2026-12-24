@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
+<meta name="robots" content="noindex,nofollow"><title>NACH CONTROL — لوحة الإدارة</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#0d1422;--panel2:#111c2d;--line:#1d2b40;--text:#edf5ff;--muted:#8ea2bb;--blue:#328bff;--cyan:#42dce8;--amber:#f0bd65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#12335a 0,transparent 35%),radial-gradient(ellipse at 0 80%,#092c35 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit}.layout{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#09111e;border-left:1px solid var(--line);padding:23px 17px;display:flex;flex-direction:column;gap:22px}.brand{font-size:23px;font-weight:950;letter-spacing:.4px}.brand span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:2.5px;margin-top:1px}.nav-title{font-size:11px;color:#667e9a;margin:8px 10px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;text-align:right;padding:12px;border-radius:11px;color:#a8bad0;cursor:pointer}.nav button.active,.nav button:hover{background:#12243a;border-color:#24415e;color:white}.nav .symbol{display:inline-grid;place-items:center;width:25px;margin-left:8px;color:var(--cyan)}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}.admin-chip{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#167ce8,#18b9c9);display:grid;place-items:center;font-weight:900;color:white}.main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#09111c99;backdrop-filter:blur(14px)}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:white}.top-actions{display:flex;align-items:center;gap:10px}.status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #6e542c;border-radius:30px;background:#3a2c171c;color:#f2ca81;font-size:11px}.status i{width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 10px #f0bd65}.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 12px;color:#b6c7d9}.content{width:min(1250px,100%);padding:30px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:23px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.heading h1{font-size:clamp(25px,4vw,34px);margin:5px 0}.heading p{margin:0;color:var(--muted);font-size:13px}.date{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:10px;background:#0b1421}.notice{border:1px solid #6e542c;background:linear-gradient(100deg,#3b2b151c,#211c171c);padding:14px 16px;border-radius:13px;display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}.notice strong{display:block;color:#f1cd8b;font-size:13px;margin-bottom:3px}.notice p{margin:0;color:#b7a98e;font-size:12px;line-height:1.7}.notice .mark{font-size:20px;color:var(--amber)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#111d2e,#0c1421);border-radius:15px;padding:18px;min-height:126px}.card-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.card-icon{width:32px;height:32px;border-radius:10px;background:#18304b;color:var(--cyan);display:grid;place-items:center;font-size:15px}.metric{font-size:25px;font-weight:850;margin:14px 0 2px;letter-spacing:.4px}.sub{font-size:11px;color:#72869f}.section{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:#0c1421;overflow:hidden}.section-head{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.section-head h2{font-size:15px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.section-body{padding:18px}.empty{min-height:100px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px}.empty b{display:block;color:#d9e6f4;font-size:13px;margin-bottom:5px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:15px;border:1px solid var(--line);background:#0f1a2a;border-radius:12px}.tile b{font-size:13px;display:block;margin-bottom:5px}.tile p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.pill{display:inline-block;font-size:10px;color:#f0c77f;border:1px solid #6e542c;padding:4px 8px;border-radius:20px;margin-top:12px}.footer{padding:25px 0 8px;text-align:center;color:#61758e;font-size:10px}.mobile-brand{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:64px;padding:0 15px}.mobile-brand{display:block;font-weight:900}.mobile-brand span{color:var(--cyan)}.content{padding:22px 14px}.status{font-size:10px}.heading{align-items:flex-start}.grid{gap:9px}.card{padding:13px;min-height:115px}.metric{font-size:22px}.tiles{grid-template-columns:1fr}.section-body{padding:12px}}
+
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#15375c 0,transparent 48%),#070b14}
+.auth-card{width:min(460px,100%);border:1px solid #28415c;background:linear-gradient(145deg,#111e30,#0b1421);border-radius:22px;padding:27px;box-shadow:0 25px 80px #0008}
+.auth-logo{text-align:center;font-size:25px;font-weight:950;margin-bottom:5px}.auth-logo span{color:var(--cyan)}.auth-sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:23px}
+.auth-card h1{font-size:21px;margin:0 0 8px}.auth-card p{color:var(--muted);font-size:12px;line-height:1.8}.auth-card label{display:block;font-size:12px;color:#b8c8da;margin:14px 0 6px}
+.auth-card input{width:100%;border:1px solid #2b4058;background:#081321;color:white;border-radius:10px;padding:12px;font:inherit;outline:none}.auth-card input:focus{border-color:var(--cyan)}
+.auth-card button{width:100%;border:0;border-radius:10px;padding:12px;margin-top:17px;background:linear-gradient(100deg,#167ce8,#12aebe);font-weight:800;cursor:pointer}
+.auth-message{padding:11px;border:1px solid #6e542c;background:#3a2c171c;border-radius:10px;color:#f0cd8f;font-size:12px;line-height:1.7;margin:14px 0}
+.auth-message.ok{border-color:#276d60;background:#0e382d55;color:#91e8c7}.auth-message.error{border-color:#8a4141;background:#481b1b55;color:#ffb3b3}
+.auth-card .tiny{font-size:10px;color:#7589a1;text-align:center;margin-top:14px}
+body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
+</style></head>
+<body>
+<div id="authGate" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">NACH<span> CONTROL</span></div>
+    <div class="auth-sub">PRIVATE ADMINISTRATION · SECURE ACCESS</div>
+    <div id="authMessage" class="auth-message">جارٍ الاتصال بخادم NACH CONTROL…</div>
+    <form id="bootstrapForm" hidden>
+      <h1>إنشاء حساب المدير الأول</h1>
+      <p>يمكن إنشاء حساب المدير مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم وكلمة المرور.</p>
+      <label>اسم المستخدم</label><input value="NACH_ADMIN" readonly>
+      <label for="bootstrapPassword">كلمة مرور المدير</label><input id="bootstrapPassword" type="password" minlength="14" autocomplete="new-password" required>
+      <label for="bootstrapConfirm">تأكيد كلمة المرور</label><input id="bootstrapConfirm" type="password" minlength="14" autocomplete="new-password" required>
+      <button type="submit">إنشاء حساب المدير</button>
+    </form>
+    <form id="loginForm" hidden>
+      <h1>تسجيل دخول المدير</h1>
+      <p>الدخول متاح لحساب المدير الرئيسي فقط.</p>
+      <label for="adminUsername">اسم المستخدم</label><input id="adminUsername" type="text" value="NACH_ADMIN" autocomplete="username" autocapitalize="characters" required>
+      <label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+      <button type="submit">دخول آمن</button>
+    </form>
+    <div class="tiny">لا تشارك كلمة المرور مع أي شخص.</div>
+  </div>
+</div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">NACH<span> CONTROL</span><small>ADMINISTRATION CENTER</small></div>
+  <div><div class="nav-title">لوحة الإدارة</div><nav class="nav">
+    <button class="active"><span class="symbol">◈</span>نظرة عامة</button>
+    <button><span class="symbol">♙</span>المستخدمون</button>
+    <button><span class="symbol">⌘</span>مزوّدو API</button>
+    <button><span class="symbol">✧</span>النماذج الذكية</button>
+    <button><span class="symbol">▤</span>سجل العمليات</button>
+    <button><span class="symbol">⚙</span>إعدادات النظام</button>
+  </nav></div>
+  <div class="side-bottom"><div class="admin-chip"><div class="avatar">N</div><div><b style="color:#e8f2ff">المدير الرئيسي</b><br><span>صلاحية PRIVATE</span></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb"><span class="mobile-brand">NACH<span> CONTROL</span>　/　</span><b>نظرة عامة</b></div><div class="top-actions"><span class="status" id="connectionStatus"><i></i>مدير موثّق</span><button class="iconbtn" id="logoutBtn" type="button">تسجيل الخروج</button></div></header>
+<div class="content">
+  <div class="heading"><div><div class="eyebrow">NACH CONTROL CENTER</div><h1>مركز التحكم</h1><p>إدارة منصة NACH AI من مكان واحد.</p></div><div class="date">الإصدار الأول · واجهة تأسيسية</div></div>
+  <div class="notice"><div class="mark">⚠</div><div><strong>مرحلة التهيئة — إنشاء حساب المدير الأول</strong><p>إنشاء حساب المدير متاح مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم NACH_ADMIN وكلمة المرور فقط.</p></div></div>
+  <div class="grid">
+    <article class="card"><div class="card-head"><span>إجمالي المستخدمين</span><span class="card-icon">♙</span></div><div class="metric">—</div><div class="sub">بانتظار ربط قاعدة البيانات</div></article>
+    <article class="card"><div class="card-head"><span>طلبات الذكاء الاصطناعي</span><span class="card-icon">✧</span></div><div class="metric" id="usersMetric">—</div><div class="sub">إجمالي الحسابات المسجلة</div></article>
+    <article class="card"><div class="card-head"><span>مزوّدو API</span><span class="card-icon">⌘</span></div><div class="metric" id="providersMetric">0</div><div class="sub">مزوّدون مفعّلون</div></article>
+    <article class="card"><div class="card-head"><span>حالة المنصة</span><span class="card-icon">◉</span></div><div class="metric" id="systemMetric" style="font-size:19px;color:#f0c77f">جاهز</div><div class="sub">بانتظار إنشاء المدير</div></article>
+  </div>
+  <section class="section"><div class="section-head"><h2>وحدات التحكم</h2><span>مخطط الوحدات الأساسية</span></div><div class="section-body"><div class="tiles">
+    <div class="tile"><b>إدارة المستخدمين</b><p>عرض الحسابات، الحظر، إنهاء الجلسات، ومراجعة حالة كل حساب.</p><span class="pill">بانتظار إنشاء المدير</span></div>
+    <div class="tile"><b>إدارة مفاتيح API</b><p>تغيير مزوّد الخدمة ومفتاحه من الخادم دون إظهاره في المتصفح.</p><span class="pill">بانتظار الإعداد</span></div>
+    <div class="tile"><b>إدارة النماذج</b><p>تحديد النماذج المتاحة والتحكم في التوجيه والحدود.</p><span class="pill">غير مفعّل</span></div>
+    <div class="tile"><b>الإحصائيات والتكاليف</b><p>متابعة الطلبات والاستهلاك والأخطاء والتكاليف من بيانات فعلية.</p><span class="pill">بانتظار البيانات</span></div>
+    <div class="tile"><b>سجل الأمان</b><p>تسجيل عمليات المدير الحساسة مع الوقت والنتيجة وهوية المنفّذ.</p><span class="pill">بانتظار قاعدة البيانات</span></div>
+    <div class="tile"><b>إعدادات المنصة</b><p>وضع الصيانة والتحكم في الميزات وإعدادات الخدمة.</p><span class="pill">غير مفعّل</span></div>
+  </div></div></section>
+  <section class="section"><div class="section-head"><h2>آخر العمليات الإدارية</h2><span>سجل حقيقي سيظهر بعد الربط</span></div><div class="section-body"><div class="empty"><div><b>لا توجد سجلات للعرض</b>لن تظهر بيانات تجريبية على أنها عمليات حقيقية.</div></div></div></section>
+  <div class="footer">NACH CONTROL · PRIVATE ADMIN CONSOLE · لا تشارك رابط الإدارة أو بيانات الدخول.</div>
+</div></main></div>
+
+<script>
+const API_BASE = "https://nach-control-api.nassimchibani2.workers.dev";
+let csrfToken = "";
+const byId = id => document.getElementById(id);
+function showMessage(message, kind="") { const box=byId("authMessage"); box.textContent=message; box.className="auth-message"+(kind?" "+kind:""); }
+async function api(path, options={}) {
+  const headers = new Headers(options.headers || {});
+  if (options.body && !headers.has("Content-Type")) headers.set("Content-Type","application/json");
+  if (csrfToken && options.method && options.method !== "GET") headers.set("X-CSRF-Token",csrfToken);
+  const response = await fetch(API_BASE+path,{...options,headers,credentials:"include"});
+  const data = await response.json().catch(()=>({error:"invalid_response"}));
+  if (!response.ok) throw new Error(data.error || "request_failed");
+  return data;
+}
+async function showDashboard() {
+  document.body.classList.add("authed");
+  byId("connectionStatus").innerHTML="<i></i>جلسة مدير موثّقة";
+  byId("systemMetric").textContent="نشط";
+  await loadOverview();
+}
+async function loadOverview() {
+  try {
+    const d=await api("/api/admin/overview");
+    byId("usersMetric").textContent=d.users?.total ?? 0;
+    byId("requestsMetric").textContent=d.requests30d ?? 0;
+    byId("providersMetric").textContent=d.activeProviders ?? 0;
+  } catch(e) { byId("connectionStatus").textContent="تعذّر تحديث البيانات"; }
+}
+async function initialize() {
+  try {
+    const health=await api("/health");
+    const me=await api("/api/admin/me");
+    if(me.ok){csrfToken=me.csrfToken;await showDashboard();return;}
+  } catch(e) {}
+  try {
+    const health=await api("/health");
+    if(!health.bootstrapCompleted){
+      byId("bootstrapForm").hidden=false;
+      byId("loginForm").hidden=true;
+      showMessage("أنشئ حساب المدير الأول الآن. التسجيل يُغلق تلقائياً بعد نجاح الإنشاء.");
+    } else {
+      byId("bootstrapForm").hidden=true;
+      byId("loginForm").hidden=false;
+      showMessage("أدخل بيانات المدير الرئيسي للمتابعة.");
+    }
+  } catch(e) {
+    showMessage("تعذّر الوصول إلى الخادم. تحقق من اتصال الإنترنت ثم أعد المحاولة.","error");
+  }
+}
+byId("bootstrapForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const password=byId("bootstrapPassword").value;
+  if(password!==byId("bootstrapConfirm").value){showMessage("كلمتا المرور غير متطابقتين.","error");return;}
+  if(password.length<14){showMessage("استخدم كلمة مرور لا تقل عن 14 حرفاً.","error");return;}
+  try{
+    showMessage("جارٍ إنشاء حساب المدير…");
+    const d=await api("/api/admin/bootstrap",{method:"POST",body:JSON.stringify({username:"NACH_ADMIN",password})});
+    csrfToken=d.csrfToken;byId("bootstrapPassword").value="";byId("bootstrapConfirm").value="";
+    await showDashboard();
+  }catch(err){showMessage(err.message==="bootstrap_already_completed"?"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.":"تعذّر إنشاء الحساب: "+err.message,"error");}
+});
+byId("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{
+    showMessage("جارٍ التحقق من بيانات الدخول…");
+    const d=await api("/api/admin/login",{method:"POST",body:JSON.stringify({username:byId("adminUsername").value,password:byId("adminPassword").value})});
+    csrfToken=d.csrfToken;byId("adminPassword").value="";
+    await showDashboard();
+  }catch(err){showMessage(err.message==="too_many_attempts"?"تم إيقاف المحاولات مؤقتاً. حاول لاحقاً.":"بيانات الدخول غير صحيحة أو تعذّر التحقق.","error");}
+});
+byId("logoutBtn").addEventListener("click",async()=>{
+  try{await api("/api/admin/logout",{method:"POST"});}catch(e){}
+  csrfToken="";document.body.classList.remove("authed");byId("loginForm").hidden=false;byId("bootstrapForm").hidden=true;showMessage("تم إنهاء الجلسة. سجّل الدخول للمتابعة.");
+});
+initialize();
+</script>
+</body></html>
