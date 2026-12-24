@@ -61,12 +61,12 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
 <header class="topbar"><div class="crumb"><span class="mobile-brand">NACH<span> CONTROL</span>　/　</span><b>نظرة عامة</b></div><div class="top-actions"><span class="status" id="connectionStatus"><i></i>مدير موثّق</span><button class="iconbtn" id="logoutBtn" type="button">تسجيل الخروج</button></div></header>
 <div class="content">
   <div class="heading"><div><div class="eyebrow">NACH CONTROL CENTER</div><h1>مركز التحكم</h1><p>إدارة منصة NACH AI من مكان واحد.</p></div><div class="date">الإصدار الأول · واجهة تأسيسية</div></div>
-  <div class="notice"><div class="mark">⚠</div><div><strong>مرحلة التهيئة — إنشاء حساب المدير الأول</strong><p>إنشاء حساب المدير متاح مرة واحدة فقط. بعد إنشاء الحساب يُغلق التسجيل نهائياً، ويصبح الدخول باسم المستخدم NACH_ADMIN وكلمة المرور فقط.</p></div></div>
+  <div class="notice"><div class="mark">⚠</div><div><strong>حماية الوصول والإدارة</strong><p>تم نقل خدمات الإدارة إلى Supabase. بيانات المدير تُحفظ مشفّرة ولا تُرسل إلى GitHub.</p></div></div>
   <div class="grid">
-    <article class="card"><div class="card-head"><span>إجمالي المستخدمين</span><span class="card-icon">♙</span></div><div class="metric">—</div><div class="sub">بانتظار ربط قاعدة البيانات</div></article>
+    <article class="card"><div class="card-head"><span>إجمالي المستخدمين</span><span class="card-icon">♙</span></div><div class="metric">—</div><div class="sub">تُعرض بعد تفعيل وحدات البيانات</div></article>
     <article class="card"><div class="card-head"><span>طلبات الذكاء الاصطناعي</span><span class="card-icon">✧</span></div><div class="metric" id="usersMetric">—</div><div class="sub">إجمالي الحسابات المسجلة</div></article>
     <article class="card"><div class="card-head"><span>مزوّدو API</span><span class="card-icon">⌘</span></div><div class="metric" id="providersMetric">0</div><div class="sub">مزوّدون مفعّلون</div></article>
-    <article class="card"><div class="card-head"><span>حالة المنصة</span><span class="card-icon">◉</span></div><div class="metric" id="systemMetric" style="font-size:19px;color:#f0c77f">جاهز</div><div class="sub">بانتظار إنشاء المدير</div></article>
+    <article class="card"><div class="card-head"><span>حالة المنصة</span><span class="card-icon">◉</span></div><div class="metric" id="systemMetric" style="font-size:19px;color:#f0c77f">جاهز</div><div class="sub">حالة الخدمة الفعلية</div></article>
   </div>
   <section class="section"><div class="section-head"><h2>وحدات التحكم</h2><span>مخطط الوحدات الأساسية</span></div><div class="section-body"><div class="tiles">
     <div class="tile"><b>إدارة المستخدمين</b><p>عرض الحسابات، الحظر، إنهاء الجلسات، ومراجعة حالة كل حساب.</p><span class="pill">بانتظار إنشاء المدير</span></div>
@@ -76,23 +76,37 @@ body:not(.authed) .layout{display:none}body.authed #authGate{display:none}
     <div class="tile"><b>سجل الأمان</b><p>تسجيل عمليات المدير الحساسة مع الوقت والنتيجة وهوية المنفّذ.</p><span class="pill">بانتظار قاعدة البيانات</span></div>
     <div class="tile"><b>إعدادات المنصة</b><p>وضع الصيانة والتحكم في الميزات وإعدادات الخدمة.</p><span class="pill">غير مفعّل</span></div>
   </div></div></section>
-  <section class="section"><div class="section-head"><h2>آخر العمليات الإدارية</h2><span>سجل حقيقي سيظهر بعد الربط</span></div><div class="section-body"><div class="empty"><div><b>لا توجد سجلات للعرض</b>لن تظهر بيانات تجريبية على أنها عمليات حقيقية.</div></div></div></section>
+  <section class="section"><div class="section-head"><h2>آخر العمليات الإدارية</h2><span>سجل العمليات المحفوظ في Supabase</span></div><div class="section-body"><div class="empty"><div><b>لا توجد سجلات للعرض</b>لن تظهر بيانات تجريبية على أنها عمليات حقيقية.</div></div></div></section>
   <div class="footer">NACH CONTROL · PRIVATE ADMIN CONSOLE · لا تشارك رابط الإدارة أو بيانات الدخول.</div>
 </div></main></div>
 
 <script>
-const API_BASE = "https://nach-control-api.nassimchibani2.workers.dev";
-let csrfToken = "";
+const API_BASE = "https://fsseoxkvdcnsghuylbqf.supabase.co/functions/v1/nach-control";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wWM_N5fg1l7Ea40Ws7l0UQ_Pj4KNWET";
+let adminToken = sessionStorage.getItem("nach_admin_session") || "";
 const byId = id => document.getElementById(id);
-function showMessage(message, kind="") { const box=byId("authMessage"); box.textContent=message; box.className="auth-message"+(kind?" "+kind:""); }
+function showMessage(message, kind="") {
+  const box=byId("authMessage");
+  box.textContent=message;
+  box.className="auth-message"+(kind?" "+kind:"");
+}
 async function api(path, options={}) {
   const headers = new Headers(options.headers || {});
+  headers.set("apikey", SUPABASE_PUBLISHABLE_KEY);
   if (options.body && !headers.has("Content-Type")) headers.set("Content-Type","application/json");
-  if (csrfToken && options.method && options.method !== "GET") headers.set("X-CSRF-Token",csrfToken);
-  const response = await fetch(API_BASE+path,{...options,headers,credentials:"include"});
+  if (adminToken) headers.set("Authorization","Bearer "+adminToken);
+  const response = await fetch(API_BASE+path,{...options,headers,credentials:"omit",cache:"no-store"});
   const data = await response.json().catch(()=>({error:"invalid_response"}));
   if (!response.ok) throw new Error(data.error || "request_failed");
   return data;
+}
+function saveSession(token) {
+  adminToken=token;
+  sessionStorage.setItem("nach_admin_session",token);
+}
+function clearSession() {
+  adminToken="";
+  sessionStorage.removeItem("nach_admin_session");
 }
 async function showDashboard() {
   document.body.classList.add("authed");
@@ -104,29 +118,33 @@ async function loadOverview() {
   try {
     const d=await api("/api/admin/overview");
     byId("usersMetric").textContent=d.users?.total ?? 0;
-    byId("requestsMetric").textContent=d.requests30d ?? 0;
+    const requests=byId("requestsMetric");
+    if(requests) requests.textContent=d.requests30d ?? 0;
     byId("providersMetric").textContent=d.activeProviders ?? 0;
-  } catch(e) { byId("connectionStatus").textContent="تعذّر تحديث البيانات"; }
+  } catch(e) {
+    byId("connectionStatus").textContent="تعذّر تحديث البيانات";
+  }
 }
 async function initialize() {
   try {
     const health=await api("/health");
-    const me=await api("/api/admin/me");
-    if(me.ok){csrfToken=me.csrfToken;await showDashboard();return;}
-  } catch(e) {}
-  try {
-    const health=await api("/health");
-    if(!health.bootstrapCompleted){
+    if(adminToken) {
+      try {
+        const me=await api("/api/admin/me");
+        if(me.ok){await showDashboard();return;}
+      } catch(e) { clearSession(); }
+    }
+    if(!health.bootstrapCompleted) {
       byId("bootstrapForm").hidden=false;
       byId("loginForm").hidden=true;
-      showMessage("أنشئ حساب المدير الأول الآن. التسجيل يُغلق تلقائياً بعد نجاح الإنشاء.");
+      showMessage("أنشئ حساب المدير الأول. هذه العملية متاحة مرة واحدة فقط.");
     } else {
       byId("bootstrapForm").hidden=true;
       byId("loginForm").hidden=false;
       showMessage("أدخل بيانات المدير الرئيسي للمتابعة.");
     }
   } catch(e) {
-    showMessage("تعذّر الوصول إلى الخادم. تحقق من اتصال الإنترنت ثم أعد المحاولة.","error");
+    showMessage("تعذّر الاتصال بقاعدة NACH CONTROL. تحقق من الإنترنت ثم أعد المحاولة.","error");
   }
 }
 byId("bootstrapForm").addEventListener("submit",async e=>{
@@ -134,25 +152,36 @@ byId("bootstrapForm").addEventListener("submit",async e=>{
   const password=byId("bootstrapPassword").value;
   if(password!==byId("bootstrapConfirm").value){showMessage("كلمتا المرور غير متطابقتين.","error");return;}
   if(password.length<14){showMessage("استخدم كلمة مرور لا تقل عن 14 حرفاً.","error");return;}
-  try{
-    showMessage("جارٍ إنشاء حساب المدير…");
+  try {
+    showMessage("جارٍ إنشاء حساب المدير الآمن…");
     const d=await api("/api/admin/bootstrap",{method:"POST",body:JSON.stringify({username:"NACH_ADMIN",password})});
-    csrfToken=d.csrfToken;byId("bootstrapPassword").value="";byId("bootstrapConfirm").value="";
+    saveSession(d.token);
+    byId("bootstrapPassword").value="";
+    byId("bootstrapConfirm").value="";
     await showDashboard();
-  }catch(err){showMessage(err.message==="bootstrap_already_completed"?"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.":"تعذّر إنشاء الحساب: "+err.message,"error");}
+  } catch(err) {
+    showMessage(err.message==="bootstrap_already_completed"?"تم إنشاء حساب المدير بالفعل. حدّث الصفحة وسجّل الدخول.":"تعذّر إنشاء الحساب. تحقق من البيانات وحاول مجدداً.","error");
+  }
 });
 byId("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  try{
+  try {
     showMessage("جارٍ التحقق من بيانات الدخول…");
     const d=await api("/api/admin/login",{method:"POST",body:JSON.stringify({username:byId("adminUsername").value,password:byId("adminPassword").value})});
-    csrfToken=d.csrfToken;byId("adminPassword").value="";
+    saveSession(d.token);
+    byId("adminPassword").value="";
     await showDashboard();
-  }catch(err){showMessage(err.message==="too_many_attempts"?"تم إيقاف المحاولات مؤقتاً. حاول لاحقاً.":"بيانات الدخول غير صحيحة أو تعذّر التحقق.","error");}
+  } catch(err) {
+    showMessage("بيانات الدخول غير صحيحة أو تعذّر التحقق.","error");
+  }
 });
 byId("logoutBtn").addEventListener("click",async()=>{
-  try{await api("/api/admin/logout",{method:"POST"});}catch(e){}
-  csrfToken="";document.body.classList.remove("authed");byId("loginForm").hidden=false;byId("bootstrapForm").hidden=true;showMessage("تم إنهاء الجلسة. سجّل الدخول للمتابعة.");
+  try { await api("/api/admin/logout",{method:"POST"}); } catch(e) {}
+  clearSession();
+  document.body.classList.remove("authed");
+  byId("loginForm").hidden=false;
+  byId("bootstrapForm").hidden=true;
+  showMessage("تم إنهاء الجلسة. سجّل الدخول للمتابعة.");
 });
 initialize();
 </script>
