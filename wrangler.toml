@@ -1,4 +1,5 @@
 name = "nach-control-api"
+account_id = "345b2258a3aac8542522702774e170dd"
 main = "worker.js"
 compatibility_date = "2026-12-24"
 
