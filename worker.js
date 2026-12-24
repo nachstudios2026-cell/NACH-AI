@@ -1,4 +1,5 @@
 const OWNER_EMAIL = "nach.studios2026@gmail.com";
+const OWNER_USERNAME = "NACH_ADMIN";
 const ALLOWED_ORIGIN = "https://nachstudios2026-cell.github.io";
 const encoder = new TextEncoder();
 
@@ -66,9 +67,9 @@ export default {
         const existing = await env.DB.prepare("SELECT value_json FROM app_settings WHERE key='bootstrap_completed'").first();
         if (existing) return send({ error: "bootstrap_already_completed" }, 409);
         const body = await request.json();
-        const email = String(body.email || "").trim().toLowerCase();
+        const username = String(body.username || "").trim().toUpperCase();
         const password = String(body.password || "");
-        if (email !== OWNER_EMAIL || password.length < 14 || password.length > 200) return send({ error: "invalid_initial_credentials" }, 400);
+        if (username !== OWNER_USERNAME || password.length < 14 || password.length > 200) return send({ error: "invalid_initial_credentials" }, 400);
         const salt = randomToken(16);
         const hash = await passwordHash(password, salt);
         const adminId = crypto.randomUUID();
@@ -80,7 +81,8 @@ export default {
       }
       if (url.pathname === "/api/admin/login" && request.method === "POST") {
         const body = await request.json();
-        const email = String(body.email || "").trim().toLowerCase();
+        const username = String(body.username || "").trim().toUpperCase();
+        const email = username === OWNER_USERNAME ? OWNER_EMAIL : "";
         const password = String(body.password || "");
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
         const ipHash = await digest(ip);
